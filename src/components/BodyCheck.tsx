@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Check } from 'lucide-react'
+import { VocesDe } from './AMiTambien'
 import BodyFrame, { LevelMeter } from './BodyFrame'
 import BodyModel, { type CanvasPoint } from './BodyModel'
 import PetSays from './PetSays'
@@ -736,6 +737,8 @@ export default function BodyCheck({ still, onStory, initialArea }: Props) {
               </ul>
             </section>
           )}
+
+          {usual.length > 0 && <VocesDe sensaciones={usual.map((s) => s.id)} />}
 
           {usual.length > 0 && <MapaEmociones heat={reading.heat} spots={spots} feel={feel} />}
 

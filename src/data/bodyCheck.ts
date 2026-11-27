@@ -349,8 +349,8 @@ export const SENSATIONS: Sensation[] = [
   {
     id: 'hormigueo',
     area: 'brazos',
-    label: 'Hormigueo en las manos o alrededor de la boca',
-    why: 'Respirar rápido baja el dióxido de carbono de la sangre, y eso da hormigueo en los dedos y los labios. Se quita al soltar el aire despacio. Si es de un solo lado o viene con debilidad, es otra cosa: márcalo abajo.',
+    label: 'Hormigueo en las manos, los brazos o alrededor de la boca',
+    why: 'Respirar rápido baja el dióxido de carbono de la sangre, y eso da hormigueo en los dedos, los brazos y los labios, casi siempre en los dos lados. Se quita al soltar el aire despacio. Si es de un solo lado, viene con debilidad o con dolor en el pecho, es otra cosa: márcalo abajo.',
     fx: ['tingle'],
     feel: 'alerta',
     weights: { panico: 2, ansiedad: 1 },

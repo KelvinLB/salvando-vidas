@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { Focus, RotateCcw, RotateCw, X } from 'lucide-react'
+import AMiTambien from '../../components/AMiTambien'
 import Filas from '../../components/Filas'
 import PageHeader from '../../components/PageHeader'
 import { CAPAS, PARTES, parteById, type Capa, type Parte, type ParteId, type Senal } from '../../components/cuerpo3d/organos'
@@ -26,7 +27,7 @@ import './explorar.css'
 // guardadas). La portada no carga el 3D: se baja al abrir el primer módulo que lo usa.
 
 type Fase = { es: 'cargando' } | { es: 'listo' } | { es: '2d'; motivo: Motivo }
-type Modulo = 'cuerpo' | 'biblioteca' | 'siento' | 'ansiedad' | 'diccionario'
+type Modulo = 'cuerpo' | 'biblioteca' | 'siento' | 'ansiedad' | 'tambien' | 'diccionario'
 
 // Cada módulo es su propia pantalla (/explorar/<id>), con una sola cosa que hacer. La portada solo
 // los presenta. `cuerpo`: si el módulo usa el cuerpo de vidrio en 3D.
@@ -62,6 +63,14 @@ const MODULOS: { id: Modulo; titulo: string; emoji: string; texto: string; subti
     texto: 'Una situación recorrida punto por punto, sobre su ola.',
     subtitulo: 'Elige una situación y recórrela punto por punto: sube, llega arriba y baja sola.',
     cuerpo: true,
+  },
+  {
+    id: 'tambien',
+    titulo: 'A mí también',
+    emoji: '🫂',
+    texto: 'Lo que mucha gente siente con la ansiedad, contado con sus palabras.',
+    subtitulo: 'Lo que mucha gente siente con la ansiedad, contado con sus palabras. No te pasa solo a ti.',
+    cuerpo: false,
   },
   {
     id: 'diccionario',
@@ -363,6 +372,7 @@ export default function Explorar() {
     return (
       <div className="stack explorar ex-solo">
         <PageHeader title={modulo.titulo} subtitle={modulo.subtitulo} />
+        {id === 'tambien' && <AMiTambien />}
         {id === 'diccionario' && <MiDiccionario />}
         <Pie en3d={en3d} />
       </div>

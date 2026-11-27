@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { VozCorta } from '../components/AMiTambien'
 import PetSays from '../components/PetSays'
+import { COUNTRIES, findCountry, guessCountry } from '../data/helplines'
 import {
   FEARS,
   HAPPENED,
@@ -20,13 +22,15 @@ import { Breathing } from './Calma'
 // en plena crisis cuesta leer y pensar. Dos caminos: enfrentarlo (dejar que la ola suba y baje)
 // o que la acompañen paso a paso. Se puede cambiar de camino a mitad.
 
-type Step = { emoji: string; title: string; text: string; breathing?: boolean; wave?: boolean; feel?: boolean }
+type Step = { emoji: string; title: string; text: string; breathing?: boolean; wave?: boolean; feel?: boolean; voz?: boolean }
 
 const ACOMPANAR: Step[] = [
   {
     emoji: '🫶',
     title: 'Esto es un ataque de pánico.',
     text: 'Se siente horrible, pero no es peligroso. El corazón a mil, el mareo, la falta de aire, el hormigueo o el entumecimiento son parte de la ansiedad. Va a pasar, normalmente en unos minutos.',
+    // Una sola frase de «A mí también»: no es la única persona a la que le pasa.
+    voz: true,
   },
   {
     emoji: '🌬️',
@@ -155,6 +159,8 @@ export default function Panico() {
   // Muchas personas ya fueron a urgencias y les dijeron que su corazón está bien.
   // Recordárselo en plena crisis ayuda a creerle a la guía.
   const [heartChecked, setHeartChecked] = useStored('corazon-revisado', false)
+  const [code] = useStored('country', guessCountry)
+  const country = findCountry(code) ?? COUNTRIES[0]
   const uses = usePanicUses()
   const log = usePanicLog()
 
@@ -214,9 +220,31 @@ export default function Panico() {
     </p>
   )
 
+  // Antes de decir «no es peligroso»: si es la primera vez o hay señales de otra cosa, que lo vea
+  // primero. Va cerrado para no asustar a quien ya conoce sus crisis.
+  const primero = (
+    <details className="callout panic-primero">
+      <summary>¿Es la primera vez, o te duele el pecho? Lee esto primero</summary>
+      <p>Llama a emergencias si tienes:</p>
+      <ul>
+        <li>Dolor, presión o apretón en el pecho, o que se va al brazo, la mandíbula, el cuello o la espalda</li>
+        <li>Debilidad, adormecimiento u hormigueo de un solo lado, la boca chueca o te cuesta hablar</li>
+        <li>Tanta falta de aire que no puedes hablar, o los labios morados o grises</li>
+        <li>Sudor frío, o sientes que te vas a desmayar</li>
+      </ul>
+      <p className="small">
+        Si es la primera vez que te pasa algo así, también vale que te revisen. Ir no es exagerar.
+      </p>
+      <a href={`tel:${country.emergency}`} className="btn danger">
+        Llamar a emergencias · {country.emergency}
+      </a>
+    </details>
+  )
+
   if (phase === 'inicio') {
     return (
       <div className="stack panic">
+        {!heartChecked && primero}
         <section className="card center" aria-live="polite">
           <h1>Estoy contigo.</h1>
           <p className="panic-text">
@@ -390,6 +418,7 @@ export default function Panico() {
         {current.feel && <Feel />}
       </section>
 
+      {current.voz && <VozCorta />}
       {current.breathing && <Breathing initial="calma" autoStart />}
 
       <button className="btn big" onClick={() => (last ? finish() : setStep(step + 1))}>

@@ -1,0 +1,65 @@
+/* «A mí también»: frases en tarjetas sólidas, sin nombres ni conteos. */
+
+.tambien-voz {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.tambien-voz blockquote {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.tambien-voz figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.tambien-voz figcaption svg {
+  color: var(--primary);
+}
+.tambien-ir {
+  margin-left: auto;
+  font-weight: 650;
+}
+.tambien-mas {
+  align-self: flex-start;
+  font-weight: 650;
+}
+.tambien-en .muted.small {
+  margin: 0;
+}
+
+.tambien-corta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 16px 18px;
+  border-radius: var(--radius);
+  background: var(--surface-soft);
+}
+.tambien-corta blockquote {
+  margin: 0;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+.tambien-corta figcaption {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.tambien .callout h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}

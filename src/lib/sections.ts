@@ -39,6 +39,7 @@ const NAMES: Record<string, string> = {
   '/explorar/biblioteca': 'la biblioteca',
   '/explorar/siento': 'lo que sientes',
   '/explorar/ansiedad': 'la ola',
+  '/explorar/tambien': 'a mí también',
   '/explorar/diccionario': 'tu diccionario',
   '/panico': 'pánico',
   '/enojo': 'enojo',

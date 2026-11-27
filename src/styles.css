@@ -6685,3 +6685,28 @@ html.diary-open {
 .breath-porque p {
   margin: 6px 0 0;
 }
+
+/* Pánico: «Lee esto primero», cerrado y sólido, arriba de todo cuando el corazón no se ha revisado. */
+.panic-primero {
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--danger) 40%, var(--border));
+}
+.panic-primero:not([open]) {
+  gap: 0;
+}
+.panic-primero summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--danger);
+}
+.panic-primero ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.45;
+}
+.panic-primero .btn {
+  align-self: flex-start;
+}
